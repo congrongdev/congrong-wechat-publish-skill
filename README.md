@@ -6,7 +6,7 @@
 
 ## 安装（WorkBuddy）
 
-1. 下载 Release 里的 `wechat-publish-skill.zip` 并解压；
+1. 点击 **Code → Download ZIP** 下载仓库源码（或下载 Release 中提供的 `wechat-publish-skill.zip`）并解压；
 2. 把解压出的 `wechat-publish-skill/` 目录放到：
    - 用户级（所有项目可用）：`C:\Users\<你的用户名>\.workbuddy\skills\wechat-publish-skill\`（macOS/Linux：`~/.workbuddy/skills/wechat-publish-skill/`）
    - 项目级（随仓库共享）：`<项目>/.workbuddy/skills/wechat-publish-skill/`
