@@ -59,3 +59,13 @@
 ```html
 <p style="font-size:16px;line-height:1.7;color:#333333;margin:0 0 24px;">先统一口径：下文以 X 版本默认配置为前提，逐条给出官方文档依据；凡写「实测」的现象都在本机独立测试库复现，未实测的边界只引官方文档、不作实测结论。</p>
 ```
+
+## 8. 本地预览壳（必须铺浅色底）
+
+正文按微信白底配色（`#333333` 深灰字、`#0c447c` 深蓝标题）。IDE 深色主题下若预览壳不设背景，正文会整片发灰看不清。**只给外层 `#paper` 容器铺底，不写进子元素**，复制按钮用 `selectNodeContents(paper)` 只取内部节点，底色不会带入微信正文。
+
+```html
+<div id="paper" style="font-family:-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;background-color:#fdfcf8;padding:16px;">
+  <!-- 正文全部为纯内联样式的 <p>/<h2>/<section> -->
+</div>
+```
