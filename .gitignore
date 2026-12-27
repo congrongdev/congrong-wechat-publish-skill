@@ -1,0 +1,15 @@
+# Credentials and drafts: never commit
+*凭据*
+*secret*
+*token*
+*.json
+!examples/*.json
+
+# Temporary artifacts and local previews
+dist/
+__pycache__/
+*.pyc
+*.tmp
+*.bak
+wx_*.py
+*_draft_*.json
