@@ -32,7 +32,7 @@ python scripts/check_html.py article_微信内联版.html
 python scripts/check_html.py article_微信内联版.html --for-upload   # 推送 API 前，base64 视为 ERROR
 ```
 
-退出码：`0` = 无 ERROR，`1` = 有 ERROR，`2` = 文件/用法错误。`WARN` 不阻断本地预览，但 `--for-upload` 下 base64 会升为 ERROR。脚本会自动忽略本地预览壳（`id="paper"` 之外的复制按钮与脚本），只检查正文区；若来源列表里用了 `<a href>` 外链，会报 `no-link`——因为微信导入时会剥掉链接，来源应写纯文本。`media/uploadimg` 返回 `http://mmbiz.qpic.cn/...`（http 而非 https）属正常，体检脚本两种协议均认可。
+退出码：`0` = 无 ERROR，`1` = 有 ERROR，`2` = 文件/用法错误。`WARN` 不阻断本地预览，但 `--for-upload` 下 base64 会升为 ERROR。脚本会自动忽略本地预览壳（`id="paper"` 之外的复制按钮与脚本），只检查正文区；若来源列表里用了 `<a href>` 外链，会报 `no-link`——因为微信导入时会剥掉链接，来源应写纯文本。`media/uploadimg` 返回 `http://mmbiz.qpic.cn/...`（http 而非 https）属正常，体检脚本两种协议均认可。正文用 `<code>...</code>` 引用反例字面量（如 `[1][2]`、`white-space:pre-wrap`）时，脚本会忽略其中的文字规则，避免「讲踩坑的文章」被自己的检查器误报。
 
 ## 目录结构
 

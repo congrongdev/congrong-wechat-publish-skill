@@ -87,6 +87,19 @@ def mask_preview_shell(text):
     return text
 
 
+def mask_inline_code(text):
+    """Blank out <code>...</code> literal examples, preserving line/col.
+
+    Articles that explain WeChat compatibility often quote bad patterns such as
+    <code>[1][2]</code> or <code>white-space:pre-wrap</code> as counterexamples.
+    Those are inline illustrations, not real layout markup, so text-pattern
+    rules must ignore them while structure rules keep seeing the original HTML.
+    """
+    return re.sub(r"(<code\b[^>]*>)(.*?)(</code>)",
+                  lambda m: m.group(1) + re.sub(r"[^\n]", " ", m.group(2)) + m.group(3),
+                  text, flags=re.S | re.I)
+
+
 def find_source_boundary(text):
     """Locate the bibliography heading so its plain [n] labels are not flagged."""
     candidates = [
@@ -201,7 +214,7 @@ def main():
         print(f"File not found: {path}")
         return 2
     text = path.read_text(encoding="utf-8")
-    issues = check(mask_preview_shell(text), for_upload="--for-upload" in sys.argv[1:])
+    issues = check(mask_inline_code(mask_preview_shell(text)), for_upload="--for-upload" in sys.argv[1:])
     for level, rule, line, col, msg in issues:
         print(f"[{level}] {rule} @ line {line}, col {col}: {msg}")
     err = sum(1 for x in issues if x[0] == "ERROR")
