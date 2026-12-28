@@ -1,5 +1,5 @@
 ---
-name: wechat-publish-skill
+name: congrong-wechat-publish-skill
 description: "Convert Markdown articles into WeChat Official Account inline HTML and diagnose mobile layout failures such as broken horizontal sliding, degraded citation superscripts, nested paragraph corruption, and code blocks collapsing into one line. Use when asked to generate a WeChat inline edition, fix WeChat draft layout, check HTML compatibility before pushing to the draft box, or run a pre-publish HTML inspection. Not for cover design, topic planning, or article writing."
 description_zh: "把 Markdown 文章排版为微信公众号可粘贴的纯内联 HTML，并排查手机端排版错乱、横滑失效、引用角标退化、代码块糊成一行等问题。当用户要求生成微信内联版、整改公众号草稿排版、检查微信正文 HTML 兼容性、推送草稿箱前自检时使用；不用于封面设计、选题策划或正文写作。"
 description_en: "Convert Markdown articles into WeChat Official Account inline HTML and diagnose mobile layout failures, including broken horizontal sliding, degraded citation superscripts, nested paragraph corruption, and collapsed code blocks. Use before pushing to the WeChat draft box."
@@ -7,7 +7,7 @@ display_name: "微信正文排版与兼容"
 display_name_en: "WeChat Article HTML Publisher"
 agent_created: true
 version: 0.1.0
-author: "wechat-publish-skill contributors"
+author: "congrong-wechat-publish-skill contributors"
 category: "writing"
 allowed-tools: "Read, Write, Edit, Bash, Glob, Grep"
 ---

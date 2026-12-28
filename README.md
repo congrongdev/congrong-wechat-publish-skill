@@ -1,4 +1,4 @@
-# wechat-publish-skill
+# congrong-wechat-publish-skill
 
 把 Markdown 文章排成微信公众号可粘贴的纯内联 HTML，并把「手机端排版为什么会乱」变成可检查的规则。
 
@@ -6,10 +6,10 @@
 
 ## 安装（WorkBuddy）
 
-1. 点击 **Code → Download ZIP** 下载仓库源码（或下载 Release 中提供的 `wechat-publish-skill.zip`）并解压；
-2. 把解压出的 `wechat-publish-skill/` 目录放到：
-   - 用户级（所有项目可用）：`C:\Users\<你的用户名>\.workbuddy\skills\wechat-publish-skill\`（macOS/Linux：`~/.workbuddy/skills/wechat-publish-skill/`）
-   - 项目级（随仓库共享）：`<项目>/.workbuddy/skills/wechat-publish-skill/`
+1. 点击 **Code → Download ZIP** 下载仓库源码（或下载 Release 中提供的 `congrong-wechat-publish-skill.zip`）并解压；
+2. 把解压出的 `congrong-wechat-publish-skill/` 目录放到：
+   - 用户级（所有项目可用）：`C:\Users\<你的用户名>\.workbuddy\skills\congrong-wechat-publish-skill\`（macOS/Linux：`~/.workbuddy/skills/congrong-wechat-publish-skill/`）
+   - 项目级（随仓库共享）：`<项目>/.workbuddy/skills/congrong-wechat-publish-skill/`
 3. 在 WorkBuddy 里直接用自然语言提需求，无需记命令。
 
 其他兼容 `SKILL.md` 约定的 Agent（如 Claude Code / Codex）可直接把仓库目录作为 Skill 使用；`agent_created: true` 为 WorkBuddy 专属字段，其他端会忽略。
@@ -37,7 +37,7 @@ python scripts/check_html.py article_微信内联版.html --for-upload   # 推�
 ## 目录结构
 
 ```
-wechat-publish-skill/
+congrong-wechat-publish-skill/
 ├── SKILL.md                       # 触发条件、流程、资源索引
 ├── references/
 │   ├── wechat-html-compat.md      # 微信改写实测清单＋组件标准写法＋双校验清单
