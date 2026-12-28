@@ -39,6 +39,8 @@ payload 顶层必须是：
 
 - 🔴 用 `news_item` 代替 `articles` 会报 `40007 invalid media_id`。
 - 🔴 **大段整节替换会触发腾讯 WAF `501`**（返回 `waf.tencent.com/501page.html`），并非正文长度超限。改为「删元说明 → 改代码块 → 换图组件 → 改引用」分步局部提交，每步 `draft/get` 回读确认。
+- 🔴 **推送正文只取本地预览壳 `<div id="paper">` 内部内容**，不带复制按钮与 `<script>`（否则静态体检报 `forbidden-tag`）。
+- 🔴 **封面永久素材用 `POST /cgi-bin/material/add_material?access_token=TOK&type=image`**（multipart 字段名 `media`），返回 `media_id` 才能作为 `thumb_media_id`；正文配图用 `/cgi-bin/media/uploadimg` 只换 URL。`type` 必须拼在 `?access_token=` 之后，写成 `.../add_material&type=image?access_token=...` 会报 `40066 invalid url`。
 
 ## 4. 常见错误码
 
@@ -46,6 +48,7 @@ payload 顶层必须是：
 |---|---|---|
 | `40164 invalid ip` | 出口 IP 不在白名单 | 查当前出口 IP，在公众号后台「开发 → 开发设置 → IP 白名单」**换行追加对应 `/24` 网段**（多个网段不能用顿号分隔），保留旧条目，约 1 分钟后重试。出口 IP 会跨运营商网段跳，单个 `/24` 不保证长期有效 |
 | `40007 invalid media_id` | `media_id` 无效或 payload 字段名错 | 先核对 `articles` 字段与 `draft/get` 返回的 `media_id` |
+| `40066 invalid url` | 上传接口 URL 拼错或用了不存在的路径 | 永久封面用 `material/add_material?access_token=TOK&type=image`，参数必须在 `?` 之后 |
 | `48001 api unauthorized` | 接口未授权 | 数据统计类 `datacube/*` 接口仅企业主体已认证账号可用，个人主体订阅号调不了，改走后台人工取数 |
 | WAF `501` | 大段 HTML 替换触发防护 | 拆成多次局部小改，见 §3 |
 
